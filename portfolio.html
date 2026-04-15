@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PORTFOLIO | 온유컴퍼니 - 화장품 브랜드 빌딩 성공 사례</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent: #C5A377;
+            --primary: #1A1A1A;
+            --bg-light: #F9F9F7;
+        }
+
+        body {
+            font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--primary);
+            scroll-behavior: smooth;
+        }
+
+        .font-serif { font-family: 'Playfair Display', serif; }
+
+        /* Header Consistency */
+        header.scrolled {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        /* Hero Styling */
+        .portfolio-hero {
+            height: 40vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&q=80&w=2000');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Filter Button Styling */
+        .filter-btn {
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .filter-btn.active {
+            color: var(--accent);
+        }
+        .filter-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--accent);
+        }
+
+        /* Grid Item Animation */
+        .portfolio-item {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .portfolio-item:hover .overlay {
+            opacity: 1;
+        }
+        .portfolio-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .overlay {
+            background: rgba(26, 26, 26, 0.85);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        /* Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header -->
+    <header id="main-header" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 py-6">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold tracking-tighter text-black uppercase">ON-YOU <span class="text-xs align-top ml-1 text-gray-400">COMPANY</span></a>
+            
+            <nav class="hidden md:flex space-x-10 text-sm font-medium uppercase tracking-widest">
+                <a href="about.html" class="hover:text-[#C5A377] transition-colors">About</a>
+                <a href="service.html" class="hover:text-[#C5A377] transition-colors">Service</a>
+                <a href="portfolio.html" class="text-[#C5A377] font-bold">Portfolio</a>
+                <a href="academy.html" class="hover:text-[#C5A377] transition-colors">Academy</a>
+                <a href="insight.html" class="hover:text-[#C5A377] transition-colors">Insight</a>
+                <a href="contact.html" class="hover:text-[#C5A377] transition-colors font-bold border-b border-[#C5A377]">Contact</a>
+            </nav>
+
+            <button class="md:hidden text-2xl">☰</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative portfolio-hero flex items-center justify-center text-white">
+        <div class="text-center px-6">
+            <h2 class="text-sm uppercase tracking-[0.5em] mb-4 reveal">Success Stories</h2>
+            <h1 class="text-4xl md:text-5xl font-serif mb-4 leading-tight reveal">Portfolio</h1>
+            <p class="text-lg font-light max-w-xl mx-auto opacity-80 reveal">온유와 함께 성장한 브랜드의 기록입니다.</p>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="py-12 bg-white sticky top-[80px] z-40 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-wrap justify-center gap-8 md:gap-12 text-[11px] font-bold uppercase tracking-[0.2em] text-gray-400">
+                <button class="filter-btn active" data-filter="all">All Projects</button>
+                <button class="filter-btn" data-filter="skin">Skin Care</button>
+                <button class="filter-btn" data-filter="makeup">Makeup</button>
+                <button class="filter-btn" data-filter="package">Package Design</button>
+                <button class="filter-btn" data-filter="branding">Branding</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Grid -->
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Project 1 -->
+                <div class="portfolio-item group relative aspect-[4/5] overflow-hidden reveal" data-category="skin">
+                    <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover transition-transform duration-700" alt="Skin Care Branding">
+                    <div class="overlay absolute inset-0 flex flex-col justify-center items-center text-white p-10 text-center">
+                        <span class="text-[10px] uppercase tracking-widest text-[#C5A377] mb-4">Skin Care / Branding</span>
+                        <h3 class="text-2xl font-serif mb-4">Luminous Glow Line</h3>
+                        <p class="text-xs text-gray-400 leading-relaxed mb-8">브랜드 기획부터 용기 디자인, 생산 매칭까지 총괄 진행한 프리미엄 스킨케어 브랜드</p>
+                        <a href="#" class="text-[10px] border-b border-white pb-1 tracking-widest uppercase hover:text-[#C5A377] hover:border-[#C5A377]">View Details</a>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="portfolio-item group relative aspect-[4/5] overflow-hidden reveal" data-category="makeup" style="transition-delay: 100ms;">
+                    <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover transition-transform duration-700" alt="Makeup Design">
+                    <div class="overlay absolute inset-0 flex flex-col justify-center items-center text-white p-10 text-center">
+                        <span class="text-[10px] uppercase tracking-widest text-[#C5A377] mb-4">Makeup</span>
+                        <h3 class="text-2xl font-serif mb-4">Velvet Touch Lips</h3>
+                        <p class="text-xs text-gray-400 leading-relaxed mb-8">감각적인 컬러 기획과 매트 텍스처를 강조한 패키지 디자인 프로젝트</p>
+                        <a href="#" class="text-[10px] border-b border-white pb-1 tracking-widest uppercase hover:text-[#C5A377] hover:border-[#C5A377]">View Details</a>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="portfolio-item group relative aspect-[4/5] overflow-hidden reveal" data-category="package" style="transition-delay: 200ms;">
+                    <img src="https://images.unsplash.com/photo-1590156221122-c44621014cc7?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover transition-transform duration-700" alt="Package Design">
+                    <div class="overlay absolute inset-0 flex flex-col justify-center items-center text-white p-10 text-center">
+                        <span class="text-[10px] uppercase tracking-widest text-[#C5A377] mb-4">Package Design</span>
+                        <h3 class="text-2xl font-serif mb-4">Eco-Soul Box</h3>
+                        <p class="text-xs text-gray-400 leading-relaxed mb-8">지속 가능한 뷰티를 위한 친환경 종이 패키지 및 구조 설계 프로젝트</p>
+                        <a href="#" class="text-[10px] border-b border-white pb-1 tracking-widest uppercase hover:text-[#C5A377] hover:border-[#C5A377]">View Details</a>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="portfolio-item group relative aspect-[4/5] overflow-hidden reveal" data-category="skin">
+                    <img src="https://images.unsplash.com/photo-1556228578-8c89e6afd827?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover transition-transform duration-700" alt="Mist Branding">
+                    <div class="overlay absolute inset-0 flex flex-col justify-center items-center text-white p-10 text-center">
+                        <span class="text-[10px] uppercase tracking-widest text-[#C5A377] mb-4">Skin Care</span>
+                        <h3 class="text-2xl font-serif mb-4">Oceanic Mist</h3>
+                        <p class="text-xs text-gray-400 leading-relaxed mb-8">수분감을 극대화한 비주얼 기획과 글로벌 유통을 위한 라벨링 최적화</p>
+                        <a href="#" class="text-[10px] border-b border-white pb-1 tracking-widest uppercase hover:text-[#C5A377] hover:border-[#C5A377]">View Details</a>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="portfolio-item group relative aspect-[4/5] overflow-hidden reveal" data-category="branding" style="transition-delay: 100ms;">
+                    <img src="https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover transition-transform duration-700" alt="Men Branding">
+                    <div class="overlay absolute inset-0 flex flex-col justify-center items-center text-white p-10 text-center">
+                        <span class="text-[10px] uppercase tracking-widest text-[#C5A377] mb-4">Branding</span>
+                        <h3 class="text-2xl font-serif mb-4">Grooming Master</h3>
+                        <p class="text-xs text-gray-400 leading-relaxed mb-8">남성 뷰티 시장 진입을 위한 모던하고 강력한 브랜드 아이덴티티 구축</p>
+                        <a href="#" class="text-[10px] border-b border-white pb-1 tracking-widest uppercase hover:text-[#C5A377] hover:border-[#C5A377]">View Details</a>
+                    </div>
+                </div>
+
+                <!-- Project 6 -->
+                <div class="portfolio-item group relative aspect-[4/5] overflow-hidden reveal" data-category="makeup" style="transition-delay: 200ms;">
+                    <img src="https://images.unsplash.com/photo-1522338140262-f46f5912419a?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover transition-transform duration-700" alt="Palette Design">
+                    <div class="overlay absolute inset-0 flex flex-col justify-center items-center text-white p-10 text-center">
+                        <span class="text-[10px] uppercase tracking-widest text-[#C5A377] mb-4">Makeup</span>
+                        <h3 class="text-2xl font-serif mb-4">Sunset Palette</h3>
+                        <p class="text-xs text-gray-400 leading-relaxed mb-8">노을의 색감을 담은 아이섀도우 팔레트와 감성적인 마케팅 비주얼 제작</p>
+                        <a href="#" class="text-[10px] border-b border-white pb-1 tracking-widest uppercase hover:text-[#C5A377] hover:border-[#C5A377]">View Details</a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Load More -->
+            <div class="mt-24 text-center reveal">
+                <button class="px-10 py-4 border border-gray-200 text-[11px] font-bold uppercase tracking-widest hover:bg-black hover:text-white transition-all">Load More Success Stories</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#1A1A1A] text-white/40 py-24 px-6 border-t border-white/5">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-16 mb-24">
+                <div class="col-span-1">
+                    <h2 class="text-white text-xl font-bold mb-8 tracking-tighter uppercase">ON-YOU <span class="text-xs font-light">COMPANY</span></h2>
+                    <p class="text-sm leading-relaxed max-w-xs">온유컴퍼니는 화장품 창업의 전 과정을 총괄하는 토탈 솔루션 브랜드 빌더입니다.</p>
+                </div>
+                <div>
+                    <h5 class="text-white text-xs font-bold uppercase tracking-widest mb-8">Navigation</h5>
+                    <ul class="space-y-4 text-sm">
+                        <li><a href="index.html" class="hover:text-white transition-colors">Home</a></li>
+                        <li><a href="about.html" class="hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="service.html" class="hover:text-white transition-colors">Services</a></li>
+                        <li><a href="portfolio.html" class="hover:text-white transition-colors">Portfolio</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-white text-xs font-bold uppercase tracking-widest mb-8">Support</h5>
+                    <ul class="space-y-4 text-sm">
+                        <li><a href="academy.html" class="hover:text-white transition-colors">Academy</a></li>
+                        <li><a href="insight.html" class="hover:text-white transition-colors">Insight</a></li>
+                        <li><a href="contact.html" class="hover:text-white transition-colors font-bold text-[#C5A377]">Inquiry</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-white text-xs font-bold uppercase tracking-widest mb-8">Contact</h5>
+                    <p class="text-sm leading-loose">
+                        경기도 부천시 원미구 길주로 123<br>온유빌딩 4층<br>
+                        T. 02-1234-5678<br>
+                        E. help@onyou.co.kr
+                    </p>
+                </div>
+            </div>
+            <div class="pt-10 border-t border-white/5 text-[10px] uppercase tracking-widest flex flex-col md:flex-row justify-between items-center opacity-50">
+                <p>&copy; 2026 ON-YOU COMPANY. ALL RIGHTS RESERVED.</p>
+                <div class="flex space-x-8 mt-6 md:mt-0">
+                    <a href="#" class="hover:text-white">Privacy Policy</a>
+                    <a href="#" class="hover:text-white">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Header Scroll Interaction
+        const header = document.getElementById('main-header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled', 'py-4');
+                header.classList.remove('py-6');
+            } else {
+                header.classList.remove('scrolled', 'py-4');
+                header.classList.add('py-6');
+            }
+        });
+
+        // Portfolio Filtering
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const items = document.querySelectorAll('.portfolio-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Active class toggle
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filter = btn.getAttribute('data-filter');
+
+                items.forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                        item.style.display = 'block';
+                        setTimeout(() => item.style.opacity = '1', 10);
+                    } else {
+                        item.style.opacity = '0';
+                        setTimeout(() => item.style.display = 'none', 500);
+                    }
+                });
+            });
+        });
+
+        // Scroll Reveal Observer
+        const revealCallback = (entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        };
+        const observer = new IntersectionObserver(revealCallback, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>

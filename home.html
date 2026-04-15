@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>온유컴퍼니 | 화장품 브랜드 빌더 (Concept to Market)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent: #C5A377;
+            --primary: #1A1A1A;
+            --bg-light: #F9F9F7;
+        }
+
+        body {
+            font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--primary);
+            scroll-behavior: smooth;
+        }
+
+        .font-serif { font-family: 'Playfair Display', serif; }
+
+        /* Glassmorphism Header */
+        header.scrolled {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        /* Hero Animation */
+        .hero-bg {
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
+                        url('https://images.unsplash.com/photo-1612810806563-4cb1b2cd120c?auto=format&fit=crop&q=80&w=2000');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Bento Grid Custom */
+        .bento-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+        }
+        .bento-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+            border-color: var(--accent);
+        }
+
+        /* Custom Button */
+        .btn-gold {
+            background-color: var(--accent);
+            transition: all 0.3s ease;
+        }
+        .btn-gold:hover {
+            background-color: #b08d5e;
+            transform: scale(1.02);
+        }
+
+        /* Form Styling */
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            ring: 1px var(--accent);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header -->
+    <header id="main-header" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 py-6">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <a href="/" class="text-2xl font-bold tracking-tighter text-black uppercase">ON-YOU <span class="text-xs align-top ml-1 text-gray-400">COMPANY</span></a>
+            
+            <nav class="hidden md:flex space-x-10 text-sm font-medium uppercase tracking-widest">
+                <a href="/about.html" class="hover:text-[#C5A377] transition-colors">About</a>
+                <a href="/service.html" class="hover:text-[#C5A377] transition-colors">Service</a>
+                <a href="/portfolio.html" class="hover:text-[#C5A377] transition-colors">Portfolio</a>
+                <a href="/academy.html" class="hover:text-[#C5A377] transition-colors">Academy</a>
+                <a href="/insight.html" class="hover:text-[#C5A377] transition-colors">Insight</a>
+                <a href="/contact.html" class="text-[#C5A377] font-bold">Contact</a>
+            </nav>
+
+            <button class="md:hidden text-2xl">☰</button>
+        </div>
+    </header>
+
+    <!-- Section 1: Hero -->
+    <section class="relative h-screen flex items-center justify-center hero-bg text-white overflow-hidden">
+        <div class="relative z-10 text-center px-6">
+            <h2 class="text-sm uppercase tracking-[0.5em] mb-4 reveal">Premium Cosmetic Builder</h2>
+            <h1 class="text-5xl md:text-8xl font-serif mb-8 leading-tight reveal">Concept to Market</h1>
+            <p class="text-lg md:text-xl font-light mb-12 max-w-2xl mx-auto opacity-80 reveal">
+                아이디어에서 글로벌 유통까지. 온유컴퍼니는 당신의 화장품 브랜드 가치를 가장 아름다운 방식으로 완성합니다.
+            </p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center reveal">
+                <a href="/contact.html" class="btn-gold text-white px-10 py-5 rounded-sm font-semibold tracking-wide shadow-xl">무료 상담 신청</a>
+                <a href="/portfolio.html" class="bg-white/10 backdrop-blur-md text-white border border-white/30 px-10 py-5 rounded-sm font-semibold tracking-wide hover:bg-white hover:text-black transition-all">포트폴리오 보기</a>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-50">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+        </div>
+    </section>
+
+    <!-- Section 2: Trust Metrics -->
+    <section class="py-24 bg-white border-b border-gray-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-12 text-center">
+                <div class="reveal">
+                    <span class="block text-4xl md:text-5xl font-serif text-[#C5A377] mb-2">200+</span>
+                    <span class="text-xs uppercase tracking-widest text-gray-500 font-bold">Launched Brands</span>
+                </div>
+                <div class="reveal">
+                    <span class="block text-4xl md:text-5xl font-serif text-[#C5A377] mb-2">1,500+</span>
+                    <span class="text-xs uppercase tracking-widest text-gray-500 font-bold">Developed Items</span>
+                </div>
+                <div class="reveal">
+                    <span class="block text-4xl md:text-5xl font-serif text-[#C5A377] mb-2">95%</span>
+                    <span class="text-xs uppercase tracking-widest text-gray-500 font-bold">Partner Satisfaction</span>
+                </div>
+                <div class="reveal">
+                    <span class="block text-4xl md:text-5xl font-serif text-[#C5A377] mb-2">10Y+</span>
+                    <span class="text-xs uppercase tracking-widest text-gray-500 font-bold">Industry Experience</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Core Service (Bento Grid) -->
+    <section class="py-32 bg-[#F9F9F7]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="mb-20 text-center reveal">
+                <h3 class="text-[#C5A377] font-bold uppercase tracking-widest text-sm mb-4">Our Expertise</h3>
+                <h2 class="text-4xl md:text-5xl font-serif">올인원 브랜드 매니지먼트</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[300px]">
+                <!-- Planning -->
+                <div class="bento-card md:col-span-1 bg-white border border-gray-100 p-10 flex flex-col justify-between reveal">
+                    <div>
+                        <span class="text-gray-300 text-xs font-bold uppercase mb-4 block tracking-tighter">Step 01</span>
+                        <h4 class="text-2xl font-bold mb-4">Brand Planning</h4>
+                        <p class="text-gray-500 text-sm leading-relaxed">시장 분석과 타겟 페르소나 설정을 통한 명확한 브랜드 컨셉 및 USP 도출</p>
+                    </div>
+                    <a href="/service.html" class="text-xs font-bold uppercase tracking-widest hover:text-[#C5A377]">View More →</a>
+                </div>
+
+                <!-- Design -->
+                <div class="bento-card md:col-span-2 relative bg-white border border-gray-100 reveal overflow-hidden">
+                    <div class="absolute inset-0 z-0">
+                        <img src="https://images.unsplash.com/photo-1596462502278-27bfad450526?auto=format&fit=crop&q=80&w=1000" class="w-full h-full object-cover opacity-20 grayscale" alt="Design">
+                    </div>
+                    <div class="relative z-10 p-10 h-full flex flex-col justify-between">
+                        <div>
+                            <span class="text-gray-300 text-xs font-bold uppercase mb-4 block tracking-tighter">Step 02</span>
+                            <h4 class="text-3xl font-serif font-bold mb-4">Creative Design</h4>
+                            <p class="text-gray-600 max-w-md leading-relaxed">BI 디자인부터 패키지, 용기 선정 및 웹 상세페이지까지 통합적인 비주얼 경험 설계</p>
+                        </div>
+                        <a href="/service.html" class="text-xs font-bold uppercase tracking-widest hover:text-[#C5A377]">View More →</a>
+                    </div>
+                </div>
+
+                <!-- Production -->
+                <div class="bento-card md:col-span-2 bg-[#1A1A1A] text-white p-10 flex flex-col justify-between reveal">
+                    <div>
+                        <span class="text-gray-600 text-xs font-bold uppercase mb-4 block tracking-tighter">Step 03</span>
+                        <h4 class="text-3xl font-serif font-bold mb-4">Production & SCM</h4>
+                        <p class="text-gray-400 max-w-lg leading-relaxed">국내외 최고의 OEM/ODM 네트워크 매칭 및 품질 관리(QC)를 통한 안정적인 제품 수급</p>
+                    </div>
+                    <a href="/service.html" class="text-xs font-bold uppercase tracking-widest text-[#C5A377]">View More →</a>
+                </div>
+
+                <!-- Academy -->
+                <div class="bento-card md:col-span-1 bg-[#C5A377] text-white p-10 flex flex-col justify-between reveal">
+                    <div>
+                        <span class="text-white/50 text-xs font-bold uppercase mb-4 block tracking-tighter">Special</span>
+                        <h4 class="text-2xl font-bold mb-4">On-You Academy</h4>
+                        <p class="text-white/80 text-sm leading-relaxed">화장품 창업의 실무 노하우를 공유하는 프리미엄 교육 프로그램</p>
+                    </div>
+                    <a href="/academy.html" class="text-xs font-bold uppercase tracking-widest text-white underline underline-offset-4">Learn Now →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Portfolio Preview -->
+    <section class="py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 reveal">
+                <div class="mb-8 md:mb-0">
+                    <h3 class="text-[#C5A377] font-bold uppercase tracking-widest text-sm mb-4">Portfolio</h3>
+                    <h2 class="text-4xl md:text-5xl font-serif">성공의 기록</h2>
+                </div>
+                <a href="/portfolio.html" class="text-sm font-bold uppercase tracking-[0.2em] border-b-2 border-[#C5A377] pb-2">All Projects</a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="group cursor-pointer reveal">
+                    <div class="aspect-[4/5] overflow-hidden bg-gray-100 mb-6">
+                        <img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Skin Care Project">
+                    </div>
+                    <span class="text-xs text-gray-400 uppercase tracking-widest mb-2 block font-bold">Skin Care</span>
+                    <h4 class="text-xl font-bold mb-2">PURE ESSENCE REBRANDING</h4>
+                    <p class="text-gray-500 text-sm">브랜드 기획 / 패키지 디자인 / 용기 소싱</p>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="group cursor-pointer reveal" style="transition-delay: 100ms;">
+                    <div class="aspect-[4/5] overflow-hidden bg-gray-100 mb-6">
+                        <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Makeup Project">
+                    </div>
+                    <span class="text-xs text-gray-400 uppercase tracking-widest mb-2 block font-bold">Color Makeup</span>
+                    <h4 class="text-xl font-bold mb-2">VELVET MATTE COLLECTION</h4>
+                    <p class="text-gray-500 text-sm">컬러 기획 / 마케팅 디자인 / 생산 매칭</p>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="group cursor-pointer reveal" style="transition-delay: 200ms;">
+                    <div class="aspect-[4/5] overflow-hidden bg-gray-100 mb-6">
+                        <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Body Care Project">
+                    </div>
+                    <span class="text-xs text-gray-400 uppercase tracking-widest mb-2 block font-bold">Body & Soul</span>
+                    <h4 class="text-xl font-bold mb-2">ZEN SCENTED OIL LINE</h4>
+                    <p class="text-gray-500 text-sm">전략 컨설팅 / 디자인 / 유통 연계</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Contact -->
+    <section class="py-32 bg-[#F9F9F7]" id="contact">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+                <div class="reveal">
+                    <h3 class="text-[#C5A377] font-bold uppercase tracking-widest text-sm mb-4">Contact Us</h3>
+                    <h2 class="text-5xl md:text-6xl font-serif mb-8 leading-tight">함께 성장하는<br>파트너가 되겠습니다</h2>
+                    <p class="text-gray-500 mb-12 text-lg">
+                        새로운 브랜드의 탄생은 작은 대화에서 시작됩니다.<br>
+                        지금 바로 온유의 전문가 그룹과 상담하세요.
+                    </p>
+                    <div class="space-y-6">
+                        <div class="flex items-center space-x-4">
+                            <span class="w-12 h-12 rounded-full border border-gray-200 flex items-center justify-center text-[#C5A377]">Tel</span>
+                            <span class="text-xl font-medium">02-1234-5678</span>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <span class="w-12 h-12 rounded-full border border-gray-200 flex items-center justify-center text-[#C5A377]">Mail</span>
+                            <span class="text-xl font-medium">info@onyoucompany.co.kr</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-12 shadow-2xl rounded-sm reveal" id="form-container">
+                    <form id="contactForm" class="space-y-6">
+                        <div class="grid grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <label class="text-[10px] uppercase font-bold tracking-widest text-gray-400">Name</label>
+                                <input type="text" required class="w-full border-b border-gray-200 py-3 text-sm" placeholder="성함을 입력하세요">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-[10px] uppercase font-bold tracking-widest text-gray-400">Tel</label>
+                                <input type="tel" required class="w-full border-b border-gray-200 py-3 text-sm" placeholder="연락처를 입력하세요">
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-[10px] uppercase font-bold tracking-widest text-gray-400">Budget Range</label>
+                            <select class="w-full border-b border-gray-200 py-3 text-sm bg-transparent">
+                                <option>상담 후 결정</option>
+                                <option>3,000만원 미만</option>
+                                <option>3,000만원 ~ 1억원</option>
+                                <option>1억원 이상</option>
+                            </select>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-[10px] uppercase font-bold tracking-widest text-gray-400">Inquiry</label>
+                            <textarea rows="4" class="w-full border-b border-gray-200 py-3 text-sm" placeholder="창업하고자 하는 품목이나 궁금한 점을 남겨주세요"></textarea>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <input type="checkbox" id="agree" required class="w-4 h-4 accent-[#C5A377]">
+                            <label for="agree" class="text-xs text-gray-400">개인정보 수집 및 이용에 동의합니다.</label>
+                        </div>
+                        <button type="submit" class="w-full btn-gold text-white py-5 font-bold uppercase tracking-widest text-sm">
+                            성공 가이드북 받고 문의하기
+                        </button>
+                    </form>
+                    <div id="successMessage" class="hidden text-center py-10">
+                        <h4 class="text-2xl font-serif text-[#C5A377] mb-4">전송 완료</h4>
+                        <p class="text-gray-500">문의가 성공적으로 접수되었습니다.<br>빠른 시일 내에 연락드리겠습니다.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#1A1A1A] text-white/50 py-20 px-6 border-t border-white/5">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-20">
+                <div class="col-span-1 md:col-span-1">
+                    <h2 class="text-white text-xl font-bold mb-6 tracking-tighter uppercase">ON-YOU <span class="text-xs font-light">COMPANY</span></h2>
+                    <p class="text-sm leading-relaxed max-w-xs">
+                        온유컴퍼니는 화장품 창업의 전 과정을 총괄하는 토탈 솔루션 브랜드 빌더입니다.
+                    </p>
+                </div>
+                <div>
+                    <h5 class="text-white text-xs font-bold uppercase tracking-widest mb-6">Menu</h5>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="/about.html" class="hover:text-white transition-colors">About</a></li>
+                        <li><a href="/service.html" class="hover:text-white transition-colors">Service</a></li>
+                        <li><a href="/portfolio.html" class="hover:text-white transition-colors">Portfolio</a></li>
+                        <li><a href="/academy.html" class="hover:text-white transition-colors">Academy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-white text-xs font-bold uppercase tracking-widest mb-6">Contact</h5>
+                    <ul class="space-y-3 text-sm">
+                        <li>T. 02-1234-5678</li>
+                        <li>E. help@onyou.co.kr</li>
+                        <li>Kakao. 온유컴퍼니</li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-white text-xs font-bold uppercase tracking-widest mb-6">Location</h5>
+                    <p class="text-sm leading-relaxed">
+                        경기도 부천시 원미구 길주로 123<br>온유빌딩 4층
+                    </p>
+                </div>
+            </div>
+            <div class="flex flex-col md:flex-row justify-between items-center pt-10 border-t border-white/5 text-[10px] uppercase tracking-widest">
+                <p>&copy; 2026 ON-YOU COMPANY. ALL RIGHTS RESERVED.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white">Privacy Policy</a>
+                    <a href="#" class="hover:text-white">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Header Scroll Interaction
+        const header = document.getElementById('main-header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled', 'py-4');
+                header.classList.remove('py-6');
+            } else {
+                header.classList.remove('scrolled', 'py-4');
+                header.classList.add('py-6');
+            }
+        });
+
+        // Scroll Reveal Observer
+        const revealCallback = (entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        };
+
+        const observer = new IntersectionObserver(revealCallback, {
+            threshold: 0.1
+        });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Form Submission Handling
+        const contactForm = document.getElementById('contactForm');
+        const successMessage = document.getElementById('successMessage');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            contactForm.style.display = 'none';
+            successMessage.classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>

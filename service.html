@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SERVICE | 온유컴퍼니 - 화장품 브랜드 빌딩 솔루션</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent: #C5A377;
+            --primary: #1A1A1A;
+            --bg-light: #F9F9F7;
+            --gray-text: #666666;
+        }
+
+        body {
+            font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--primary);
+            scroll-behavior: smooth;
+        }
+
+        .font-serif { font-family: 'Playfair Display', serif; }
+
+        /* Header Consistency */
+        header.scrolled {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        /* Hero Styling */
+        .service-hero {
+            height: 50vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&q=80&w=2000');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Step Card Styling */
+        .step-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            line-height: 1;
+            color: var(--accent);
+            opacity: 0.2;
+            position: absolute;
+            top: -1.5rem;
+            right: 1.5rem;
+        }
+
+        /* Service Detail Card */
+        .service-card {
+            background: white;
+            transition: all 0.4s ease;
+            border: 1px solid #eee;
+        }
+        .service-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.05);
+        }
+
+        .list-dot {
+            width: 4px;
+            height: 4px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 10px;
+            margin-bottom: 3px;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header (Consistent with other pages) -->
+    <header id="main-header" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 py-6">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold tracking-tighter text-black uppercase">ON-YOU <span class="text-xs align-top ml-1 text-gray-400">COMPANY</span></a>
+            
+            <nav class="hidden md:flex space-x-10 text-sm font-medium uppercase tracking-widest">
+                <a href="about.html" class="hover:text-[#C5A377] transition-colors">About</a>
+                <a href="service.html" class="text-[#C5A377] font-bold">Service</a>
+                <a href="portfolio.html" class="hover:text-[#C5A377] transition-colors">Portfolio</a>
+                <a href="academy.html" class="hover:text-[#C5A377] transition-colors">Academy</a>
+                <a href="insight.html" class="hover:text-[#C5A377] transition-colors">Insight</a>
+                <a href="contact.html" class="hover:text-[#C5A377] transition-colors font-bold border-b border-[#C5A377]">Contact</a>
+            </nav>
+
+            <button class="md:hidden text-2xl">☰</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative service-hero flex items-center justify-center text-white">
+        <div class="text-center px-6">
+            <h2 class="text-sm uppercase tracking-[0.5em] mb-4 reveal">Our Expertise</h2>
+            <h1 class="text-4xl md:text-6xl font-serif mb-6 leading-tight reveal">Total Solution</h1>
+            <p class="text-lg font-light max-w-xl mx-auto opacity-90 reveal">아이디어 구상부터 시장 안착까지,<br>온유의 체계적인 브랜드 빌딩 프로세스를 소개합니다.</p>
+        </div>
+    </section>
+
+    <!-- Process Overview -->
+    <section class="py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-24 reveal">
+                <h3 class="text-[#C5A377] font-bold uppercase tracking-widest text-sm mb-4">The Process</h3>
+                <h2 class="text-4xl md:text-5xl font-serif">Concept to Market 3-Step</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <!-- Step 01 -->
+                <div class="relative service-card p-12 rounded-sm reveal" style="transition-delay: 100ms;">
+                    <span class="step-num">01</span>
+                    <h4 class="text-xs uppercase tracking-widest text-[#C5A377] font-bold mb-6">Planning</h4>
+                    <h3 class="text-2xl font-bold mb-6">Brand Strategy</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-8">
+                        시장 트렌드와 소비자 데이터를 분석하여 브랜드의 본질을 정의하고, 경쟁 우위를 점할 수 있는 필승 전략을 수립합니다.
+                    </p>
+                    <ul class="space-y-3 text-sm font-medium">
+                        <li><span class="list-dot"></span> 시장 분석 및 타겟팅</li>
+                        <li><span class="list-dot"></span> 브랜드 아이덴티티 수립</li>
+                        <li><span class="list-dot"></span> 제품 라인업 기획</li>
+                    </ul>
+                </div>
+
+                <!-- Step 02 -->
+                <div class="relative service-card p-12 rounded-sm reveal" style="transition-delay: 200ms;">
+                    <span class="step-num">02</span>
+                    <h4 class="text-xs uppercase tracking-widest text-[#C5A377] font-bold mb-6">Design</h4>
+                    <h3 class="text-2xl font-bold mb-6">Creative Design</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-8">
+                        브랜드의 철학을 시각화하여 소비자의 마음을 사로잡는 감각적인 디자인을 제안합니다. 로고부터 패키지까지 일관된 무드를 완성합니다.
+                    </p>
+                    <ul class="space-y-3 text-sm font-medium">
+                        <li><span class="list-dot"></span> BI / 슬로건 개발</li>
+                        <li><span class="list-dot"></span> 패키지 및 용기 디자인</li>
+                        <li><span class="list-dot"></span> 상세페이지 / 홍보물 제작</li>
+                    </ul>
+                </div>
+
+                <!-- Step 03 -->
+                <div class="relative service-card p-12 rounded-sm reveal" style="transition-delay: 300ms;">
+                    <span class="step-num">03</span>
+                    <h4 class="text-xs uppercase tracking-widest text-[#C5A377] font-bold mb-6">Production</h4>
+                    <h3 class="text-2xl font-bold mb-6">Launch & SCM</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-8">
+                        국내외 최적의 OEM/ODM 매칭과 안정적인 공급망 관리를 통해 고품질의 제품 생산과 성공적인 유통 시장 안착을 지원합니다.
+                    </p>
+                    <ul class="space-y-3 text-sm font-medium">
+                        <li><span class="list-dot"></span> 제조사 매칭 및 단가 관리</li>
+                        <li><span class="list-dot"></span> 품질 관리 및 법적 인허가</li>
+                        <li><span class="list-dot"></span> 유통 채널 구축 및 마케팅</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detail Section 01 -->
+    <section class="py-32 bg-[#F9F9F7]">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+            <div class="reveal">
+                <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&q=80&w=1000" class="rounded-sm shadow-xl" alt="Planning Concept">
+            </div>
+            <div class="reveal">
+                <h3 class="text-[#C5A377] font-bold uppercase tracking-widest text-xs mb-4">Detail 01. Planning</h3>
+                <h2 class="text-3xl md:text-4xl font-serif mb-8">데이터가 증명하는<br>논리적인 브랜드 기획</h2>
+                <p class="text-gray-600 leading-relaxed mb-10">
+                    우리는 단순한 영감이 아닌 철저한 데이터 기반의 컨설팅을 제공합니다. 화장품 시장은 포화 상태이지만, 정확한 페르소나 분석과 틈새 시장 포지셔닝이 있다면 성공 가능성은 무궁무진합니다. 온유는 시장의 언어를 브랜드의 가치로 번역합니다.
+                </p>
+                <div class="space-y-6">
+                    <div class="flex items-start">
+                        <div class="bg-white p-3 rounded-full shadow-sm mr-4 mt-1">
+                            <svg class="w-5 h-5 text-[#C5A377]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <div>
+                            <h4 class="font-bold mb-1">시장 진입 전략 (Go-to-Market)</h4>
+                            <p class="text-sm text-gray-500">카테고리별 트렌드 분석을 통한 수익성 높은 제품군 선정</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="bg-white p-3 rounded-full shadow-sm mr-4 mt-1">
+                            <svg class="w-5 h-5 text-[#C5A377]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <div>
+                            <h4 class="font-bold mb-1">스토리텔링 및 컨셉 개발</h4>
+                            <p class="text-sm text-gray-500">소비자가 공감하고 공유하고 싶은 브랜드 서사 구축</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detail Section 02 -->
+    <section class="py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+            <div class="reveal lg:order-2">
+                <img src="https://images.unsplash.com/photo-1596462502278-27bfad450526?auto=format&fit=crop&q=80&w=1000" class="rounded-sm shadow-xl" alt="Design Concept">
+            </div>
+            <div class="reveal lg:order-1">
+                <h3 class="text-[#C5A377] font-bold uppercase tracking-widest text-xs mb-4">Detail 02. Design</h3>
+                <h2 class="text-3xl md:text-4xl font-serif mb-8">브랜드의 본질을 담은<br>압도적인 비주얼</h2>
+                <p class="text-gray-600 leading-relaxed mb-10">
+                    첫인상은 단 3초 만에 결정됩니다. 수많은 제품 사이에서 고객의 시선을 멈추게 하는 것은 '한 끝'이 다른 디자인입니다. 온유의 디자인 랩은 미학적 완성도와 함께 생산 효율성을 고려한 최적의 패키지 솔루션을 제공합니다.
+                </p>
+                <div class="grid grid-cols-2 gap-8">
+                    <div class="border-l-2 border-[#C5A377] pl-6">
+                        <h4 class="font-bold mb-2">BI Design</h4>
+                        <p class="text-xs text-gray-500 leading-relaxed">로고, 심볼, 컬러 가이드라인 등 일관된 브랜드 자산 구축</p>
+                    </div>
+                    <div class="border-l-2 border-[#C5A377] pl-6">
+                        <h4 class="font-bold mb-2">Package Design</h4>
+                        <p class="text-xs text-gray-500 leading-relaxed">용기 소싱, 라벨링, 박스 디자인 등 양산 최적화 설계</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-24 bg-[#1A1A1A] text-white text-center">
+        <div class="max-w-3xl mx-auto px-6 reveal">
+            <h2 class="text-3xl md:text-4xl font-serif mb-8">당신의 아이디어를 실현할 준비가 되셨나요?</h2>
+            <p class="text-gray-400 mb-12 leading-relaxed">온유컴퍼니와 함께라면 화장품 창업의 복잡한 과정이 즐거운 창조의 시간이 됩니다. 지금 바로 전문가와 상담을 시작해 보세요.</p>
+            <a href="contact.html" class="inline-block bg-[#C5A377] text-white px-12 py-5 font-bold uppercase tracking-widest hover:bg-[#b08d5e] transition-all">상담 신청하기</a>
+        </div>
+    </section>
+
+    <!-- Footer (Consistent with other pages) -->
+    <footer class="bg-[#1A1A1A] text-white/40 py-24 px-6 border-t border-white/5">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-16 mb-24">
+                <div class="col-span-1">
+                    <h2 class="text-white text-xl font-bold mb-8 tracking-tighter uppercase">ON-YOU <span class="text-xs font-light">COMPANY</span></h2>
+                    <p class="text-sm leading-relaxed max-w-xs">온유컴퍼니는 화장품 창업의 전 과정을 총괄하는 토탈 솔루션 브랜드 빌더입니다.</p>
+                </div>
+                <div>
+                    <h5 class="text-white text-xs font-bold uppercase tracking-widest mb-8">Navigation</h5>
+                    <ul class="space-y-4 text-sm">
+                        <li><a href="index.html" class="hover:text-white transition-colors">Home</a></li>
+                        <li><a href="about.html" class="hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="service.html" class="hover:text-white transition-colors">Services</a></li>
+                        <li><a href="portfolio.html" class="hover:text-white transition-colors">Success Stories</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-white text-xs font-bold uppercase tracking-widest mb-8">Support</h5>
+                    <ul class="space-y-4 text-sm">
+                        <li><a href="academy.html" class="hover:text-white transition-colors">On-You Academy</a></li>
+                        <li><a href="insight.html" class="hover:text-white transition-colors">Insight & Trends</a></li>
+                        <li><a href="contact.html" class="hover:text-white transition-colors font-bold text-[#C5A377]">Inquiry</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-white text-xs font-bold uppercase tracking-widest mb-8">Contact</h5>
+                    <p class="text-sm leading-loose">
+                        경기도 부천시 원미구 길주로 123<br>온유빌딩 4층<br>
+                        T. 02-1234-5678<br>
+                        E. help@onyou.co.kr
+                    </p>
+                </div>
+            </div>
+            <div class="pt-10 border-t border-white/5 text-[10px] uppercase tracking-widest flex flex-col md:flex-row justify-between items-center opacity-50">
+                <p>&copy; 2026 ON-YOU COMPANY. ALL RIGHTS RESERVED.</p>
+                <div class="flex space-x-8 mt-6 md:mt-0">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Header Scroll Interaction
+        const header = document.getElementById('main-header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled', 'py-4');
+                header.classList.remove('py-6');
+            } else {
+                header.classList.remove('scrolled', 'py-4');
+                header.classList.add('py-6');
+            }
+        });
+
+        // Scroll Reveal Observer
+        const revealCallback = (entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        };
+        const observer = new IntersectionObserver(revealCallback, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>

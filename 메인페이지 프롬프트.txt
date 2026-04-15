@@ -1,0 +1,67 @@
+# [UI/UX] 온유컴퍼니 메인화면 구현 지시서
+
+## 1. 전역 스타일 설정
+- **Font**: "Pretendard", sans-serif
+- **Color**: BG(#F9F9F7), Text(#1A1A1A), Accent(#C5A377)
+- **Layout**: Max-width 1280px Centering
+
+## 2. 섹션별 상세 구현 (Main Page)
+
+### SECTION 1: HERO (Full Screen)
+- **Effect**: Swiper.js를 활용한 페이드 슬라이드 (3장)
+- **Slide Contents**:
+  1. 화장품 창업의 시작부터 끝까지 (배경: 연구소 이미지)
+  2. 감각적인 디자인으로 브랜드 가치를 완성합니다 (배경: 패키지 디자인)
+  3. 안정적인 생산 인프라와 유통 네트워크 (배경: 제조 공정)
+- **Component**: 
+  - 중앙 정렬 텍스트 + '무료 상담 신청' CTA 버튼 (Gold Fill)
+
+### SECTION 2: TRUST DATA (신뢰 지표)
+- **Style**: 4열 그리드 레이아웃
+- **Animation**: 스크롤 시 숫자가 올라가는 카운팅 효과
+- **Data**:오후 1:30 2026-04-09
+  - 런칭 브랜드: 200+
+  - 개발 품목: 1,500+
+  - 파트너사 만족도: 95%
+  - 업력: 10Years+
+
+### SECTION 3: CORE SERVICE (3-STEP)
+- **Style**: Bento Grid 스타일 (카드형 UI)
+- **Interaction**: 카드 Hover 시 보더 컬러 Accent 컬러로 변경 & 이미지 미세 확대
+- **Content**:
+  - [Planning] 시장분석 기반의 컨셉 도출
+  - [Design] 브랜드 아이덴티티 구축
+  - [Production] 최적의 OEM/ODM 매칭
+
+### SECTION 4: PORTFOLIO PREVIEW
+- **Style**: 가로 스크롤 슬라이더 (Swiper.js 활용)
+- **UI**: 썸네일 이미지 위에 마우스 오버 시 프로젝트명과 카테고리 노출 (Overlay 효과)
+
+### SECTION 5: CONTACT FORM (Lead Generation)
+- **Style**: 깔끔한 화이트 배경의 입력 폼
+- **Fields**: 이름, 연락처, 회사명, 예산 범위(Select), 문의내용
+- **CTA**: "브랜드 성공 가이드북 받고 문의하기" (개인정보동의 체크박스 포함)
+
+---
+
+## 4. 상세 모션 지시
+1. **Scroll Reveal**: 모든 섹션은 `opacity: 0; transform: translateY(30px);` 상태에서 스크롤 시 활성화.
+2. **Smooth Scroll**: 페이지 전체 부드러운 스크롤 적용.
+3. **Sticky Nav**: 스크롤 시 헤더 배경 반투명(Blur) 처리 및 로고 사이즈 축소.
+
+
+
+ppt 내용을 분석해줘, md 코드 분석해서 실제 제작전 와이어프레임 으로 제작내용을 시각적으로 알아 볼 수있도록 츨력해줘 
+
+메뉴구성(링크) 
+About(/about.html)
+Service(/service.html)
+Portfolio(/portfolio.html)
+Academy(/academy.html)
+Insight(/insight.html)
+Contact(/contact.html)
+
+
+
+
+

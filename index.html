@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent: #C5A377;
+            --primary: #1A1A1A;
+            --bg-light: #F9F9F7;
+        }
+
+        body {
+            font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--primary);
+            scroll-behavior: smooth;
+        }
+
+        .font-serif { font-family: 'Playfair Display', serif; }
+
+        /* Glassmorphism Header */
+        header.scrolled {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        /* Hero Animation */
+        .hero-bg {
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
+                        url('https://images.unsplash.com/photo-1612810806563-4cb1b2cd120c?auto=format&fit=crop&q=80&w=2000');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Bento Grid Custom */
+        .bento-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+        }
+        .bento-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+            border-color: var(--accent);
+        }
+
+        /* Custom Button */
+        .btn-gold {
+            background-color: var(--accent);
+            transition: all 0.3s ease;
+        }
+        .btn-gold:hover {
+            background-color: #b08d5e;
+            transform: scale(1.02);
+        }
+
+        /* Form Styling */
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            ring: 1px var(--accent);
+        }
+    </style>
+
+  </head>
+<body>
+
+
+    <nav>
+  <button onclick="loadPage('home')">홈</button>
+  <button onclick="loadPage('about')">소개</button>
+</nav>
+
+<div id="content">
+  </div>
+    
+
+
+
+<script type="module">
+    async function loadPage(pageName) {
+  const contentDiv = document.getElementById('content');
+  
+  try {
+    // 1. 해당 경로의 html 파일을 가져옴
+    const response = await fetch(`${pageName}.html`);
+    
+    // 2. 응답이 성공적인지 확인 (404 에러 등 방지)
+    if (!response.ok) throw new Error('페이지를 찾을 수 없습니다.');
+    
+    // 3. 텍스트 형태로 변환
+    const html = await response.text();
+    
+    // 4. 화면에 삽입
+    contentDiv.innerHTML = html;
+    
+  } catch (error) {
+    contentDiv.innerHTML = `<h2>오류 발생: ${error.message}</h2>`;
+  }
+}
+
+// 초기 페이지 설정 (접속 시 홈 화면 로드)
+window.onload = () => loadPage('home');
+</script>
+
+
+</body>
+</html>

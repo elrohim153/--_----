@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACADEMY | 온유컴퍼니 - 화장품 창업 실무 교육</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent: #C5A377;
+            --primary: #1A1A1A;
+            --bg-light: #F9F9F7;
+        }
+
+        body {
+            font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--primary);
+            scroll-behavior: smooth;
+        }
+
+        .font-serif { font-family: 'Playfair Display', serif; }
+
+        /* Header Consistency */
+        header.scrolled {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        /* Hero Styling */
+        .academy-hero {
+            height: 50vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1524178232363-1fb280714553?auto=format&fit=crop&q=80&w=2000');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Program Card */
+        .program-card {
+            background: white;
+            transition: all 0.4s ease;
+            border: 1px solid #eee;
+        }
+        .program-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-10px);
+        }
+
+        /* Curriculum Accordion style */
+        .curriculum-item {
+            border-bottom: 1px solid #eee;
+            padding: 2rem 0;
+        }
+
+        /* Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .accent-text { color: var(--accent); }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header -->
+    <header id="main-header" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 py-6">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold tracking-tighter text-black uppercase">ON-YOU <span class="text-xs align-top ml-1 text-gray-400">COMPANY</span></a>
+            
+            <nav class="hidden md:flex space-x-10 text-sm font-medium uppercase tracking-widest">
+                <a href="about.html" class="hover:text-[#C5A377] transition-colors">About</a>
+                <a href="service.html" class="hover:text-[#C5A377] transition-colors">Service</a>
+                <a href="portfolio.html" class="hover:text-[#C5A377] transition-colors">Portfolio</a>
+                <a href="academy.html" class="text-[#C5A377] font-bold">Academy</a>
+                <a href="insight.html" class="hover:text-[#C5A377] transition-colors">Insight</a>
+                <a href="contact.html" class="hover:text-[#C5A377] transition-colors font-bold border-b border-[#C5A377]">Contact</a>
+            </nav>
+
+            <button class="md:hidden text-2xl">☰</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative academy-hero flex items-center justify-center text-white overflow-hidden">
+        <div class="relative z-10 text-center px-6">
+            <h2 class="text-sm uppercase tracking-[0.5em] mb-4 reveal">Educational Excellence</h2>
+            <h1 class="text-4xl md:text-6xl font-serif mb-6 leading-tight reveal">On-You Academy</h1>
+            <p class="text-lg font-light max-w-2xl mx-auto opacity-80 reveal">이론을 넘어선 실전, 화장품 창업의 A부터 Z까지 전문가의 노하우를 직접 전수합니다.</p>
+        </div>
+    </section>
+
+    <!-- Introduction Section -->
+    <section class="py-32 bg-white">
+        <div class="max-w-4xl mx-auto px-6 text-center reveal">
+            <h3 class="text-[#C5A377] font-bold uppercase tracking-widest text-sm mb-6">Why On-You Academy?</h3>
+            <h2 class="text-3xl md:text-4xl font-serif mb-10 leading-snug">현직 전문가가 가르치는<br>진짜 화장품 비즈니스</h2>
+            <p class="text-gray-500 text-lg leading-relaxed">
+                단순한 이론 강의가 아닙니다. 온유 아카데미는 수백 개의 브랜드를 성공시킨 실무진이<br class="hidden md:block"> 
+                직접 겪은 시행착오와 성공 방정식을 바탕으로 최적화된 커리큘럼을 제공합니다.
+            </p>
+        </div>
+    </section>
+
+    <!-- Programs Grid -->
+    <section class="py-24 bg-[#F9F9F7]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Program 1 -->
+                <div class="program-card p-10 rounded-sm reveal">
+                    <div class="w-12 h-12 bg-[#C5A377] text-white flex items-center justify-center mb-8 rounded-full font-serif italic text-xl">01</div>
+                    <h4 class="text-2xl font-bold mb-4">Master Class</h4>
+                    <p class="text-sm text-gray-500 leading-relaxed mb-10">
+                        예비 창업자를 위한 종합 과정. 브랜드 기획부터 제조, 유통망 확보까지 창업의 전 과정을 마스터합니다.
+                    </p>
+                    <ul class="text-xs space-y-3 font-bold uppercase tracking-widest text-gray-400">
+                        <li>• 8주 집중 코스</li>
+                        <li>• 1:1 브랜드 멘토링</li>
+                        <li>• 네트워킹 데이 제공</li>
+                    </ul>
+                </div>
+
+                <!-- Program 2 -->
+                <div class="program-card p-10 rounded-sm reveal" style="transition-delay: 100ms;">
+                    <div class="w-12 h-12 bg-[#C5A377] text-white flex items-center justify-center mb-8 rounded-full font-serif italic text-xl">02</div>
+                    <h4 class="text-2xl font-bold mb-4">Branding Lab</h4>
+                    <p class="text-sm text-gray-500 leading-relaxed mb-10">
+                        차별화된 브랜드 정체성을 구축하고 싶은 분들을 위한 심화 과정. 패키지 전략과 스토리텔링에 집중합니다.
+                    </p>
+                    <ul class="text-xs space-y-3 font-bold uppercase tracking-widest text-gray-400">
+                        <li>• 4주 테마 코스</li>
+                        <li>• 디자인 포트폴리오 리뷰</li>
+                        <li>• 실무 툴킷 제공</li>
+                    </ul>
+                </div>
+
+                <!-- Program 3 -->
+                <div class="program-card p-10 rounded-sm reveal" style="transition-delay: 200ms;">
+                    <div class="w-12 h-12 bg-[#C5A377] text-white flex items-center justify-center mb-8 rounded-full font-serif italic text-xl">03</div>
+                    <h4 class="text-2xl font-bold mb-4">Global Network</h4>
+                    <p class="text-sm text-gray-500 leading-relaxed mb-10">
+                        해외 진출을 목표로 하는 브랜드사를 위한 글로벌 유통 및 해외 마케팅 실무 특강 과정입니다.
+                    </p>
+                    <ul class="text-xs space-y-3 font-bold uppercase tracking-widest text-gray-400">
+                        <li>• 원데이 세미나</li>
+                        <li>• 국가별 인증 가이드</li>
+                        <li>• 해외 유통사 매칭</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Curriculum Section -->
+    <section class="py-32 bg-white">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-start mb-20 reveal">
+                <div class="mb-8 md:mb-0">
+                    <h3 class="text-[#C5A377] font-bold uppercase tracking-widest text-sm mb-4">Curriculum</h3>
+                    <h2 class="text-4xl md:text-5xl font-serif">마스터 클래스 상세 내용</h2>
+                </div>
+                <div class="text-gray-400 text-sm font-medium border-l-2 border-[#C5A377] pl-6 max-w-sm">
+                    매주 실무 과제와 전문가 피드백을 통해<br>나만의 브랜드를 실제로 구축해 나갑니다.
+                </div>
+            </div>
+
+            <div class="space-y-2 reveal">
+                <!-- Module 1 -->
+                <div class="curriculum-item flex flex-col md:flex-row gap-8">
+                    <div class="md:w-1/4 font-serif text-2xl font-bold text-[#C5A377]">WEEK 01-02</div>
+                    <div class="md:w-3/4">
+                        <h4 class="text-xl font-bold mb-4">시장 기회 포착 및 브랜드 정의</h4>
+                        <p class="text-gray-500 text-sm leading-relaxed">
+                            데이터 분석을 통한 카테고리 선정, 브랜드 페르소나 구축 및 USP(Unique Selling Point) 도출 실습.
+                        </p>
+                    </div>
+                </div>
+                <!-- Module 2 -->
+                <div class="curriculum-item flex flex-col md:flex-row gap-8">
+                    <div class="md:w-1/4 font-serif text-2xl font-bold text-[#C5A377]">WEEK 03-04</div>
+                    <div class="md:w-3/4">
+                        <h4 class="text-xl font-bold mb-4">제품 기획 및 원가 관리</h4>
+                        <p class="text-gray-500 text-sm leading-relaxed">
+                            타겟 가격 기반의 성분 기획, 제조 단가 산출 방식, OEM/ODM 제조사 소통 및 발주 프로세스 학습.
+                        </p>
+                    </div>
+                </div>
+                <!-- Module 3 -->
+                <div class="curriculum-item flex flex-col md:flex-row gap-8">
+                    <div class="md:w-1/4 font-serif text-2xl font-bold text-[#C5A377]">WEEK 05-06</div>
+                    <div class="md:w-3/4">
+                        <h4 class="text-xl font-bold mb-4">브랜드 디자인 및 패키징</h4>
+                        <p class="text-gray-500 text-sm leading-relaxed">
+                            로고 및 패키지 디자인 가이드라인 수립, 부자재 소싱 및 감리 프로세스 체험.
+                        </p>
+                    </div>
+                </div>
+                <!-- Module 4 -->
+                <div class="curriculum-item flex flex-col md:flex-row gap-8 border-none">
+                    <div class="md:w-1/4 font-serif text-2xl font-bold text-[#C5A377]">WEEK 07-08</div>
+                    <div class="md:w-3/4">
+                        <h4 class="text-xl font-bold mb-4">런칭 전략 및 유통 채널 구축</h4>
+                        <p class="text-gray-500 text-sm leading-relaxed">
+                            마케팅 예산 수립, 온라인/오프라인 입점 전략, 브랜드 지속 성장을 위한 운영 노하우.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-32 bg-[#1A1A1A] text-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-20 reveal">
+                <h3 class="text-[#C5A377] font-bold uppercase tracking-widest text-sm mb-4">Testimonials</h3>
+                <h2 class="text-4xl font-serif">수강생 후기</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div class="bg-white/5 p-12 rounded-sm border border-white/10 reveal">
+                    <p class="text-lg italic font-light mb-8 opacity-80 leading-relaxed">
+                        "막연하게만 생각했던 화장품 창업이 온유를 만나고 현실이 되었습니다. 실제 제조사 컨택 노하우와 단가 관리법이 가장 큰 도움이 되었습니다."
+                    </p>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-10 h-10 bg-gray-600 rounded-full"></div>
+                        <div>
+                            <span class="block font-bold">김OO 대표</span>
+                            <span class="text-xs text-gray-400">스킨케어 브랜드 'L'사 런칭</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white/5 p-12 rounded-sm border border-white/10 reveal" style="transition-delay: 100ms;">
+                    <p class="text-lg italic font-light mb-8 opacity-80 leading-relaxed">
+                        "디자인 전공자로서 비즈니스적인 부분이 약했는데, 시장 분석 데이터를 읽는 법을 배우고 나니 브랜드의 방향성이 명확해졌습니다."
+                    </p>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-10 h-10 bg-gray-600 rounded-full"></div>
+                        <div>
+                            <span class="block font-bold">이OO 수강생</span>
+                            <span class="text-xs text-gray-400">메이크업 브랜드 창업 준비 중</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="py-32 bg-white text-center">
+        <div class="max-w-3xl mx-auto px-6 reveal">
+            <h2 class="text-3xl md:text-5xl font-serif mb-8 leading-tight">다음 성공의 주인공은<br>당신입니다</h2>
+            <p class="text-gray-500 mb-12 text-lg">
+                정규 과정 및 단기 세미나 일정은 카카오 채널을 통해 가장 빠르게 확인하실 수 있습니다.
+            </p>
+            <div class="flex flex-col md:flex-row justify-center gap-4">
+                <a href="#" class="bg-[#C5A377] text-white px-12 py-5 font-bold uppercase tracking-widest hover:bg-[#b08d5e] transition-all">수강 신청하기</a>
+                <a href="contact.html" class="border border-gray-200 text-black px-12 py-5 font-bold uppercase tracking-widest hover:bg-black hover:text-white transition-all">커스텀 교육 문의</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#1A1A1A] text-white/40 py-24 px-6 border-t border-white/5">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-16 mb-24">
+                <div class="col-span-1">
+                    <h2 class="text-white text-xl font-bold mb-8 tracking-tighter uppercase">ON-YOU <span class="text-xs font-light">COMPANY</span></h2>
+                    <p class="text-sm leading-relaxed max-w-xs">온유컴퍼니는 화장품 창업의 전 과정을 총괄하는 토탈 솔루션 브랜드 빌더입니다.</p>
+                </div>
+                <div>
+                    <h5 class="text-white text-xs font-bold uppercase tracking-widest mb-8">Navigation</h5>
+                    <ul class="space-y-4 text-sm">
+                        <li><a href="index.html" class="hover:text-white transition-colors">Home</a></li>
+                        <li><a href="about.html" class="hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="service.html" class="hover:text-white transition-colors">Services</a></li>
+                        <li><a href="portfolio.html" class="hover:text-white transition-colors">Portfolio</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-white text-xs font-bold uppercase tracking-widest mb-8">Support</h5>
+                    <ul class="space-y-4 text-sm">
+                        <li><a href="academy.html" class="hover:text-white transition-colors">Academy</a></li>
+                        <li><a href="insight.html" class="hover:text-white transition-colors">Insight</a></li>
+                        <li><a href="contact.html" class="hover:text-white transition-colors font-bold text-[#C5A377]">Inquiry</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-white text-xs font-bold uppercase tracking-widest mb-8">Contact</h5>
+                    <p class="text-sm leading-loose">
+                        경기도 부천시 원미구 길주로 123<br>온유빌딩 4층<br>
+                        T. 02-1234-5678<br>
+                        E. help@onyou.co.kr
+                    </p>
+                </div>
+            </div>
+            <div class="pt-10 border-t border-white/5 text-[10px] uppercase tracking-widest flex flex-col md:flex-row justify-between items-center opacity-50">
+                <p>&copy; 2026 ON-YOU COMPANY. ALL RIGHTS RESERVED.</p>
+                <div class="flex space-x-8 mt-6 md:mt-0">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Header Scroll Interaction
+        const header = document.getElementById('main-header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled', 'py-4');
+                header.classList.remove('py-6');
+            } else {
+                header.classList.remove('scrolled', 'py-4');
+                header.classList.add('py-6');
+            }
+        });
+
+        // Scroll Reveal Observer
+        const revealCallback = (entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        };
+        const observer = new IntersectionObserver(revealCallback, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
